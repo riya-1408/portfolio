@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Riya Dhanesh Rajput — Portfolio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #0f1117; --surface: #1a1d27; --surface2: #22263a; --border: #2e3350;
+  --accent: #4f8ef7; --accent2: #7c6af7; --green: #34d399;
+  --text: #e8eaf0; --muted: #7b829e; --radius: 14px;
+}
+body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; padding: 0 16px 80px; }
+.wrap { max-width: 780px; margin: 0 auto; }
+
+/* HERO */
+.hero { text-align: center; padding: 70px 0 50px; }
+.avatar {
+  width: 88px; height: 88px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 34px; font-weight: 700; margin: 0 auto 22px;
+  box-shadow: 0 0 0 4px #4f8ef722;
+}
+h1 { font-size: clamp(28px, 5vw, 42px); font-weight: 700; letter-spacing: -.02em; margin-bottom: 8px; }
+.tagline { color: var(--muted); font-size: 15px; margin-bottom: 18px; }
+.contacts { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 24px; }
+.contacts a {
+  color: var(--muted); text-decoration: none; font-size: 13px;
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 6px 14px; border-radius: 100px; transition: all .15s;
+}
+.contacts a:hover { color: var(--accent); border-color: var(--accent); }
+.summary {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px 24px;
+  color: var(--muted); font-size: 14px; line-height: 1.7; text-align: left;
+}
+
+/* SECTION */
+.section-title {
+  font-size: 11px; font-weight: 600; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--muted);
+  margin: 44px 0 16px; display: flex; align-items: center; gap: 12px;
+}
+.section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+/* SKILLS */
+.skills-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.skill-tag {
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--text); font-size: 13px; font-weight: 500;
+  padding: 6px 14px; border-radius: 100px;
+}
+.skill-tag.accent { border-color: #4f8ef755; color: var(--accent); background: #4f8ef710; }
+
+/* PROJECT CARDS */
+.projects { display: flex; flex-direction: column; gap: 16px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 24px; transition: border-color .2s;
+}
+.card:hover { border-color: var(--accent); }
+.card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #4f8ef722, #7c6af722);
+  border: 1px solid #4f8ef755; color: var(--accent);
+  font-size: 10px; font-weight: 600; letter-spacing: .1em;
+  text-transform: uppercase; padding: 3px 10px; border-radius: 100px;
+}
+.badge.green { background: #34d39910; border-color: #34d39955; color: var(--green); }
+.card h2 { font-size: 18px; font-weight: 700; margin: 10px 0 8px; }
+.card p { color: var(--muted); font-size: 14px; line-height: 1.65; margin-bottom: 14px; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 18px; }
+.tag {
+  background: var(--surface2); border: 1px solid var(--border);
+  color: var(--muted); font-size: 12px; padding: 3px 10px; border-radius: 100px;
+}
+.links { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn {
+  padding: 8px 18px; border-radius: 8px; font-size: 13px;
+  font-weight: 600; text-decoration: none; transition: opacity .15s;
+}
+.btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; }
+.btn-outline { background: transparent; border: 1px solid var(--border); color: var(--muted); }
+.btn:hover { opacity: .8; }
+
+/* EXPERIENCE */
+.exp-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px 24px; margin-bottom: 12px;
+}
+.exp-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.exp-card h3 { font-size: 16px; font-weight: 700; }
+.exp-date { font-size: 12px; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+.exp-role { color: var(--accent); font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+.exp-card p { color: var(--muted); font-size: 14px; line-height: 1.65; }
+
+/* ACHIEVEMENTS */
+.ach-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media(max-width: 560px) { .ach-grid { grid-template-columns: 1fr; } }
+.ach-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px 18px;
+}
+.ach-icon { font-size: 22px; margin-bottom: 8px; }
+.ach-card h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+.ach-card p { color: var(--muted); font-size: 13px; line-height: 1.5; }
+
+/* EDUCATION */
+.edu-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px 20px; margin-bottom: 10px;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+}
+.edu-card h4 { font-size: 15px; font-weight: 600; }
+.edu-card p { color: var(--muted); font-size: 13px; margin-top: 2px; }
+.edu-score { font-family: 'JetBrains Mono', monospace; color: var(--green); font-size: 14px; font-weight: 600; }
+
+/* CERTS */
+.cert-list { display: flex; flex-wrap: wrap; gap: 10px; }
+.cert {
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 10px 16px; border-radius: 10px; font-size: 13px;
+  color: var(--text); font-weight: 500;
+}
+
+/* FOOTER */
+footer { text-align: center; margin-top: 60px; color: var(--muted); font-size: 13px; }
+footer a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="avatar">R</div>
+    <h1>Riya Dhanesh Rajput</h1>
+    <p class="tagline">Final-Year CS Engineer · Full Stack · AI/ML · IEEE Chairperson · CGPA 9.14</p>
+    <div class="contacts">
+      <a href="mailto:riyarajput2028@gmail.com">riyarajput2028@gmail.com</a>
+      <a href="tel:+918788258440">+91 8788258440</a>
+      <a href="https://github.com/riya-1408" target="_blank">GitHub</a>
+      <a href="https://www.linkedin.com/in/rajputriya14/" target="_blank">LinkedIn</a>
+    </div>
+    <div class="summary">
+      Final-year Computer Engineering student at St. Francis Institute of Technology (CGPA 9.14) with strong foundations in Data Structures, Algorithms, DBMS, and OS. Experienced in Full Stack and AI-based application development. Chairperson of the IEEE X WiE Student Committee with proven leadership and cross-functional collaboration skills.
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <div class="section-title">Skills</div>
+  <div class="skills-grid">
+    <span class="skill-tag accent">Python</span>
+    <span class="skill-tag accent">Java</span>
+    <span class="skill-tag accent">C++</span>
+    <span class="skill-tag accent">JavaScript</span>
+    <span class="skill-tag">MERN Stack</span>
+    <span class="skill-tag">React.js</span>
+    <span class="skill-tag">Node.js</span>
+    <span class="skill-tag">FastAPI</span>
+    <span class="skill-tag">MongoDB</span>
+    <span class="skill-tag">PostgreSQL</span>
+    <span class="skill-tag">REST APIs</span>
+    <span class="skill-tag">AWS</span>
+    <span class="skill-tag">Git</span>
+    <span class="skill-tag">Linux</span>
+    <span class="skill-tag">OpenAI API</span>
+    <span class="skill-tag">Gemini API</span>
+    <span class="skill-tag">System Design</span>
+    <span class="skill-tag">DSA</span>
+  </div>
+
+  <!-- PROJECTS -->
+  <div class="section-title">Projects</div>
+  <div class="projects">
+
+    <div class="card">
+      <div class="card-top"><span class="badge green">Featured · Live</span></div>
+      <h2>GST Invoice Calculator</h2>
+      <p>Free online tool to calculate GST on invoices — supports CGST/SGST (intra-state) and IGST (inter-state), multiple items, discount, inclusive/exclusive pricing, and one-click copy. Built for Digital Heroes trial task.</p>
+      <div class="tags">
+        <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Vercel</span>
+      </div>
+      <div class="links">
+        <a class="btn btn-primary" href="https://digital-heros-task-z8pj.vercel.app/" target="_blank">Live Tool →</a>
+        <a class="btn btn-outline" href="https://github.com/riya-1408/Digital-heros-task-" target="_blank">GitHub</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top"><span class="badge">Academic Project</span></div>
+      <h2>SkillTracker — AI-Powered Skill Assessment</h2>
+      <p>MERN-based platform evaluating users via 50+ MCQs and mock tests across multiple CS domains. Provides real-time feedback and AI-generated learning roadmaps using Gemini API, with analytics dashboards tracking skill gaps and progress over time.</p>
+      <div class="tags">
+        <span class="tag">MERN Stack</span><span class="tag">Gemini API</span><span class="tag">MongoDB</span><span class="tag">React.js</span><span class="tag">Node.js</span>
+      </div>
+      <div class="links">
+        <a class="btn btn-outline" href="https://github.com/riya-1408" target="_blank">GitHub</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top"><span class="badge">Academic Project</span></div>
+      <h2>RecallX — Intelligent Learning System</h2>
+      <p>AI-powered learning platform with 100+ flashcards and MCQs, using spaced repetition and active recall algorithms to optimize long-term retention. Includes automated revision reminders via Telegram bot integration.</p>
+      <div class="tags">
+        <span class="tag">Python</span><span class="tag">AI/ML</span><span class="tag">Telegram Bot</span><span class="tag">Spaced Repetition</span>
+      </div>
+      <div class="links">
+        <a class="btn btn-outline" href="https://github.com/riya-1408" target="_blank">GitHub</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top"><span class="badge">Academic Project</span></div>
+      <h2>Nutriveda AI — Ayurvedic Nutrition System</h2>
+      <p>AI-based system generating personalized Ayurvedic diet plans by analyzing Prakriti, Ritu, and Agni through ML models and Gemini API. Built with FastAPI to deliver structured diet recommendations and downloadable PDF reports.</p>
+      <div class="tags">
+        <span class="tag">FastAPI</span><span class="tag">Python</span><span class="tag">Gemini API</span><span class="tag">ML</span><span class="tag">PDF</span>
+      </div>
+      <div class="links">
+        <a class="btn btn-outline" href="https://github.com/riya-1408" target="_blank">GitHub</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- EXPERIENCE -->
+  <div class="section-title">Experience</div>
+
+  <div class="exp-card">
+    <div class="exp-top">
+      <h3>Prodigy InfoTech</h3>
+      <span class="exp-date">Jun 2025 – Jul 2025</span>
+    </div>
+    <div class="exp-role">Web Development Intern</div>
+    <p>Developed multiple responsive web pages from scratch using HTML, CSS, and JavaScript. Integrated third-party REST APIs to fetch and dynamically render real-time data, strengthening skills in DOM manipulation and async JavaScript.</p>
+  </div>
+
+  <div class="exp-card">
+    <div class="exp-top">
+      <h3>Forage — Virtual Experience</h3>
+      <span class="exp-date">Jun 2026</span>
+    </div>
+    <div class="exp-role">Industry Simulations (Tata, Mastercard, Wells Fargo, Deloitte & more)</div>
+    <p>Completed six industry simulations across cybersecurity, software engineering, merchandising, and technology consulting — gaining real-world exposure to workflows used by global companies.</p>
+  </div>
+
+  <!-- EDUCATION -->
+  <div class="section-title">Education</div>
+  <div class="edu-card">
+    <div>
+      <h4>St. Francis Institute of Technology</h4>
+      <p>BE in Computer Engineering · 2022–2026</p>
+    </div>
+    <span class="edu-score">9.14 / 10</span>
+  </div>
+  <div class="edu-card">
+    <div><h4>Vartak College (XII — HSC)</h4><p>2023</p></div>
+    <span class="edu-score">83%</span>
+  </div>
+  <div class="edu-card">
+    <div><h4>Nutan Vidyalaya (X — SSC)</h4><p>2021</p></div>
+    <span class="edu-score">98%</span>
+  </div>
+
+  <!-- CERTIFICATIONS -->
+  <div class="section-title">Certifications</div>
+  <div class="cert-list">
+    <span class="cert">🎓 Google AI Essentials Specialization</span>
+    <span class="cert">🎓 Google Prompting Essentials</span>
+    <span class="cert">🎓 DSA with Java — Apna College</span>
+  </div>
+
+  <!-- ACHIEVEMENTS -->
+  <div class="section-title">Achievements & Leadership</div>
+  <div class="ach-grid">
+    <div class="ach-card">
+      <div class="ach-icon">🏆</div>
+      <h4>Winner — Ideathon "Samadhan"</h4>
+      <p>Presented CivicTrack, a civic engagement solution at NSS SFIT.</p>
+    </div>
+    <div class="ach-card">
+      <div class="ach-icon">🏅</div>
+      <h4>Winner — Book Review (Inter-College)</h4>
+      <p>Delivered a structured book review showcasing analytical and presentation skills.</p>
+    </div>
+    <div class="ach-card">
+      <div class="ach-icon">🏐</div>
+      <h4>District-Level Kabaddi Captain</h4>
+      <p>Led the team as captain and secured victory in a district-level tournament.</p>
+    </div>
+    <div class="ach-card">
+      <div class="ach-icon">👩‍💼</div>
+      <h4>Chairperson — IEEE X WiE</h4>
+      <p>Led IEEE Women in Engineering committee, overseeing technical and non-technical events.</p>
+    </div>
+  </div>
+
+  <footer>
+    <p>Riya Dhanesh Rajput · <a href="mailto:riyarajput2028@gmail.com">riyarajput2028@gmail.com</a> · <a href="https://github.com/riya-1408">GitHub</a> · <a href="https://www.linkedin.com/in/rajputriya14/">LinkedIn</a></p>
+  </footer>
+
+</div>
+</body>
+</html>
